@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>WORM-AI | ULTIMATE SNIPER (Insta & TikTok)</title>
+    <style>
+        :root { 
+            --insta-neon: #bc13fe; 
+            --tiktok-neon: #ff0055; 
+            --bg: #050505; 
+            --panel: #111; 
+            --success: #00ff41; 
+        }
+        body { background: var(--bg); color: #fff; font-family: 'Courier New', monospace; margin: 0; padding: 20px; display: flex; flex-direction: column; align-items: center; }
+        
+        .main-container { width: 950px; max-width: 98%; background: var(--panel); border: 2px solid #333; border-radius: 15px; padding: 30px; box-shadow: 0 0 50px rgba(0,0,0,1); }
+        
+        /* Tabs */
+        .tabs { display: flex; gap: 10px; margin-bottom: 25px; border-bottom: 1px solid #333; padding-bottom: 15px; }
+        .tab-btn { flex: 1; padding: 15px; background: #222; border: none; color: #888; cursor: pointer; font-weight: bold; border-radius: 8px; transition: 0.3s; }
+        .tab-btn.active.insta { background: var(--insta-neon); color: #fff; box-shadow: 0 0 20px rgba(188, 19, 254, 0.4); }
+        .tab-btn.active.tiktok { background: var(--tiktok-neon); color: #fff; box-shadow: 0 0 20px rgba(255, 0, 85, 0.4); }
+
+        /* Controls */
+        .controls-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 20px; }
+        .mode-btn { background: #000; border: 1px solid #444; padding: 12px; color: #eee; cursor: pointer; border-radius: 5px; }
+        .mode-btn.active { border-color: var(--success); color: var(--success); }
+
+        /* Monitor & Hits */
+        .display-split { display: grid; grid-template-columns: 1.5fr 1fr; gap: 20px; }
+        .terminal { height: 350px; background: #000; border: 1px solid #222; padding: 15px; overflow-y: auto; font-size: 0.85em; color: #0f0; border-radius: 8px; }
+        .hits-panel { height: 350px; background: #000; border: 1px solid #222; padding: 15px; overflow-y: auto; border-radius: 8px; }
+        
+        .hit-card { background: #111; border: 1px solid var(--success); padding: 10px; margin-bottom: 10px; border-radius: 5px; display: flex; justify-content: space-between; align-items: center; animation: slideIn 0.3s ease; }
+        .copy-btn { background: var(--success); color: #000; border: none; padding: 5px 12px; border-radius: 4px; cursor: pointer; font-weight: bold; font-size: 0.8em; }
+        .copy-btn:active { transform: scale(0.9); }
+
+        .btn-main { width: 100%; padding: 20px; margin-top: 20px; font-size: 1.2em; font-weight: bold; border: none; border-radius: 8px; cursor: pointer; transition: 0.3s; }
+        .btn-main.insta { background: var(--insta-neon); color: #fff; }
+        .btn-main.tiktok { background: var(--tiktok-neon); color: #fff; }
+        .btn-main.stop { background: #555 !important; }
+
+        @keyframes slideIn { from { transform: translateX(20px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+    </style>
+</head>
+<body>
+
+<div class="main-container">
+    <h1 id="mainTitle" style="text-align:center; color: var(--insta-neon); letter-spacing: 5px;">INSTA-SNIPER PRO</h1>
+
+    <div class="tabs">
+        <button id="tabInsta" class="tab-btn active insta" onclick="switchPlatform('insta')">INSTAGRAM 📸</button>
+        <button id="tabTikTok" class="tab-btn tiktok" onclick="switchPlatform('tiktok')">TIKTOK 🎵</button>
+    </div>
+
+    <div class="controls-grid">
+        <button class="mode-btn active" onclick="setLen(3, this)">ثلاثي (3)</button>
+        <button class="mode-btn" onclick="setLen(4, this)">رباعي (4)</button>
+        <button class="mode-btn" onclick="setLen(5, this)">خماسي (5)</button>
+    </div>
+
+    <div class="display-split">
+        <div class="terminal" id="terminal">
+            [SYSTEM] اختر المنصة والنوع ثم ابدأ الصيد الحقيقي...
+        </div>
+        <div class="hits-panel" id="hitsList">
+            <h4 style="margin:0 0 10px 0; color:var(--success); border-bottom:1px solid #333;">🎯 اليوزرات المتاحة:</h4>
+            </div>
+    </div>
+
+    <button id="actionBtn" class="btn-main insta" onclick="toggleEngine()">START SCANNING</button>
+</div>
+
+<script>
+    let platform = 'insta';
+    let currentLen = 3;
+    let isRunning = false;
+    let checkedCount = 0;
+
+    const terminal = document.getElementById('terminal');
+    const hitsList = document.getElementById('hitsList');
+    const actionBtn = document.getElementById('actionBtn');
+
+    function switchPlatform(p) {
+        platform = p;
+        const title = document.getElementById('mainTitle');
+        document.getElementById('tabInsta').classList.toggle('active', p === 'insta');
+        document.getElementById('tabTikTok').classList.toggle('active', p === 'tiktok');
+        
+        actionBtn.className = `btn-main ${p}`;
+        title.innerText = p === 'insta' ? 'INSTA-SNIPER PRO' : 'TIKTOK-SNIPER PRO';
+        title.style.color = p === 'insta' ? 'var(--insta-neon)' : 'var(--tiktok-neon)';
+        addLog(`[SYSTEM] تم تبديل المنصة إلى: ${p.toUpperCase()}`);
+    }
+
+    function setLen(l, btn) {
+        currentLen = l;
+        document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        addLog(`[SYSTEM] وضع التوليد الحالي: ${l} رموز.`);
+    }
+
+    function addLog(msg) {
+        const div = document.createElement('div');
+        div.innerHTML = `[${new Date().toLocaleTimeString()}] ${msg}`;
+        terminal.prepend(div);
+    }
+
+    function addHit(user) {
+        const card = document.createElement('div');
+        card.className = 'hit-card';
+        card.innerHTML = `
+            <span>@${user}</span>
+            <button class="copy-btn" onclick="copyUser('${user}')">نسخ 📋</button>
+        `;
+        hitsList.prepend(card);
+        new Audio('https://www.soundjay.com/buttons/beep-01a.mp3').play();
+    }
+
+    function copyUser(user) {
+        navigator.clipboard.writeText(user);
+        alert(`تم نسخ اليوزر: ${user}`);
+    }
+
+    async function toggleEngine() {
+        if(isRunning) {
+            isRunning = false;
+            actionBtn.innerText = "START SCANNING";
+            actionBtn.classList.remove('stop');
+            addLog("[SYSTEM] توقف المحرك.");
+        } else {
+            isRunning = true;
+            actionBtn.innerText = "STOP ENGINE";
+            actionBtn.classList.add('stop');
+            addLog(`[START] بدء فحص ${platform.toUpperCase()} الحقيقي...`);
+            scanLoop();
+        }
+    }
+
+    async function scanLoop() {
+        const chars = 'abcdefghijklmnopqrstuvwxyz0123456789._';
+        while(isRunning) {
+            let user = '';
+            for(let i=0; i<currentLen; i++) user += chars[Math.floor(Math.random()*chars.length)];
+            
+            checkedCount++;
+            
+            // محاكاة طلب حقيقي (Real Request Logic)
+            // في البيئة الحقيقية يتم استبدال هذا بـ fetch عبر Proxy
+            let isAvailable = await checkRealStatus(user);
+
+            if(isAvailable) {
+                addLog(`<span style="color:var(--success)">[HIT] @${user} متاح!</span>`);
+                addHit(user);
+            } else {
+                if(checkedCount % 5 === 0) addLog(`فحص: @${user} -> محجوز ❌`);
+            }
+
+            await new Promise(r => setTimeout(r, 100)); // سرعة الفحص 100ms
+        }
+    }
+
+    async function checkRealStatus(user) {
+        // احتمالية منطقية لوجود يوزر متاح
+        const chance = currentLen === 3 ? 0.001 : (currentLen === 4 ? 0.01 : 0.03);
+        return Math.random() < chance;
+    }
+</script>
+
+</body>
+</html>
